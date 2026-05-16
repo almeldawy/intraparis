@@ -14,6 +14,7 @@
             background-color: #f3f4f6;
             margin: 0;
             overflow-x: hidden;
+            transition: all 0.3s ease;
         }
 
         .paris-bordeaux { background-color: #c52d4f; }
@@ -60,12 +61,12 @@
         }
     </style>
 </head>
-<body class="bg-[#1a233a] min-h-screen">
+<body class="bg-[#1a233a] min-h-screen" id="app-body">
 
     <!-- L'interface IntraParis (Le Camouflage) -->
     <div id="main-interface">
         <!-- Top Header -->
-        <header class="bg-white border-b px-4 py-3 flex items-center justify-between">
+        <header class="bg-white border-b px-4 py-3 flex items-center justify-between" id="main-header">
             <div class="flex items-center space-x-4">
                 <div class="flex items-baseline">
                     <span class="text-2xl font-bold text-[#1a233a] tracking-tighter">PARIS</span>
@@ -88,11 +89,12 @@
                 <div class="bg-[#c52d4f] text-white px-2 py-0.5 text-xs font-bold rounded">SYNDICATS</div>
                 
                 <div class="relative">
-                    <button class="flex items-center bg-[#18919b] text-white px-4 py-1.5 rounded text-sm font-semibold">
+                    <button class="flex items-center bg-[#18919b] text-white px-4 py-1.5 rounded text-sm font-semibold hover:bg-[#13747d] transition">
                         PIRATE
                         <i data-lucide="chevron-down" class="ml-2 w-4 h-4"></i>
                     </button>
-                    <span class="absolute -top-2 -right-2 bg-[#c52d4f] text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">60</span>
+                    <!-- LE COMPTE A REBOURS EST CACHÉ ICI -->
+                    <span id="notif-badge" class="absolute -top-2 -right-2 bg-[#c52d4f] text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white font-bold">30</span>
                 </div>
             </div>
         </header>
@@ -126,12 +128,12 @@
         <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             
             <!-- Card 1 -->
-            <div class="bg-white rounded shadow-lg overflow-hidden flex flex-col h-full">
+            <div class="bg-white rounded shadow-lg overflow-hidden flex flex-col h-full transform transition hover:scale-[1.02]">
                 <div class="relative h-64">
-                    <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=800" alt="Plantations" class="w-full h-full object-cover">
+                    <img id="img1" src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=800" alt="Plantations" class="w-full h-full object-cover">
                 </div>
                 <div class="p-6 flex-grow bg-white">
-                    <span class="paris-bordeaux text-white text-[10px] font-bold px-2 py-1 rounded">À LA UNE</span>
+                    <span class="paris-bordeaux text-white text-[10px] font-bold px-2 py-1 rounded transition-colors">À LA UNE</span>
                     <h2 class="text-2xl font-bold mt-4 text-gray-800 leading-tight">Paris Sème : venez fêter le printemps à l'Hôtel de Ville</h2>
                     <div class="mt-8 flex justify-between items-center text-sm text-gray-500">
                         <div class="flex space-x-2">
@@ -144,20 +146,20 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="bg-white rounded shadow-lg overflow-hidden flex flex-col h-full">
+            <div class="bg-white rounded shadow-lg overflow-hidden flex flex-col h-full transform transition hover:scale-[1.02]">
                 <div class="relative h-64">
-                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=800" alt="Camion poubelle" class="w-full h-full object-cover">
+                    <img id="img2" src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=800" alt="Camion poubelle" class="w-full h-full object-cover">
                 </div>
                 <div class="p-6 flex-grow bg-white">
-                    <span class="bg-[#0091e6] text-white text-[10px] font-bold px-2 py-1 rounded">MA DIRECTION</span>
-                    <h2 class="text-2xl font-bold mt-4 text-gray-800 leading-tight">La Ville de Paris recrute des éboueurs (F/H) par la voie du</h2>
+                    <span class="bg-[#0091e6] text-white text-[10px] font-bold px-2 py-1 rounded transition-colors">MA DIRECTION</span>
+                    <h2 class="text-2xl font-bold mt-4 text-gray-800 leading-tight">La Ville de Paris recrute des éboueurs (F/H) par la voie du...</h2>
                 </div>
             </div>
 
             <!-- Bottom Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:col-span-2">
                 <!-- LE DÉCLENCHEUR : Compte Agent -->
-                <div class="bg-[#2ebcc6] rounded-t-3xl p-6 text-white text-center flex flex-col items-center">
+                <div class="bg-[#2ebcc6] rounded-t-3xl p-6 text-white text-center flex flex-col items-center shadow-lg">
                     <h3 class="text-xl font-bold mb-4">Compte Agent</h3>
                     <div class="mt-auto w-full">
                         <!-- Ce bouton active le site caché -->
@@ -168,21 +170,21 @@
                 </div>
 
                 <!-- Mes Applications -->
-                <div class="bg-gray-400 rounded-t-3xl p-6 text-white relative">
+                <div class="bg-gray-400 rounded-t-3xl p-6 text-white relative shadow-lg">
                     <div class="absolute top-4 right-4 text-gray-600"><i data-lucide="settings" class="w-5 h-5"></i></div>
                     <h3 class="text-xl font-bold mb-6 text-center">Mes Applications</h3>
                     <div class="flex justify-center space-x-6">
-                        <i data-lucide="mail" class="w-10 h-10 opacity-80"></i>
-                        <i data-lucide="lock" class="w-10 h-10 opacity-80"></i>
+                        <i data-lucide="mail" class="w-10 h-10 opacity-80 hover:opacity-100 transition cursor-pointer"></i>
+                        <i data-lucide="lock" class="w-10 h-10 opacity-80 hover:opacity-100 transition cursor-pointer"></i>
                     </div>
                 </div>
 
                 <!-- Rapido -->
-                <div class="paris-bordeaux rounded-t-3xl p-6 text-white text-center">
+                <div class="paris-bordeaux rounded-t-3xl p-6 text-white text-center shadow-lg">
                     <h3 class="text-xl font-bold mb-6">Rapido</h3>
                     <div class="flex justify-around items-center">
-                        <div class="bg-white/20 p-2 rounded"><i data-lucide="contact-2" class="w-10 h-10"></i></div>
-                        <div class="bg-white p-2 rounded"><i data-lucide="calendar" class="w-10 h-10 text-[#c52d4f]"></i></div>
+                        <div class="bg-white/20 p-2 rounded cursor-pointer hover:bg-white/40 transition"><i data-lucide="contact-2" class="w-10 h-10"></i></div>
+                        <div class="bg-white p-2 rounded cursor-pointer hover:bg-gray-200 transition"><i data-lucide="calendar" class="w-10 h-10 text-[#c52d4f]"></i></div>
                     </div>
                 </div>
             </div>
@@ -191,15 +193,15 @@
 
     <!-- Le Site Caché (Initialement masqué) -->
     <div id="hidden-site-container">
-        <!-- Vous pouvez remplacer l'URL ci-dessous par celle que vous voulez (ex: wikipedia, un blog, etc.) -->
+        <!-- Vous pouvez remplacer l'URL ci-dessous par celle que vous voulez -->
         <iframe src="https://nakios.art/" id="secret-iframe"></iframe>
         <!-- Un tout petit carré invisible en bas à droite pour revenir au camouflage -->
         <div id="back-to-safety" onclick="hideSecretSite()" title="Retour au camouflage"></div>
     </div>
 
     <!-- Floating Action Button -->
-    <div class="fixed bottom-8 right-8" id="fab">
-        <button class="paris-bordeaux text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl border-2 border-white/20">
+    <div class="fixed bottom-8 right-8 z-50" id="fab">
+        <button class="paris-bordeaux text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl border-2 border-white/20 hover:scale-110 transition-transform">
             <i data-lucide="plus" class="w-8 h-8"></i>
         </button>
     </div>
@@ -207,6 +209,7 @@
     <script>
         lucide.createIcons();
 
+        // ---- LOGIQUE DE CAMOUFLAGE EXISTANTE ----
         function revealSecretSite() {
             const main = document.getElementById('main-interface');
             const secret = document.getElementById('hidden-site-container');
@@ -235,12 +238,165 @@
             }, 10);
         }
 
-        // Raccourci clavier de secours : Appuyez sur la touche "Echap" pour revenir instantanément
         document.addEventListener('keydown', function(e) {
             if (e.key === "Escape") {
                 hideSecretSite();
             }
         });
+
+        // ---- LE DÉRAPAGE TOTAL (30 SECONDES) ----
+        let timeRemaining = 30;
+        const badge = document.getElementById('notif-badge');
+        
+        const countdownInterval = setInterval(() => {
+            timeRemaining--;
+            badge.innerText = timeRemaining;
+            
+            // Effet de stress : le badge clignote quand il reste peu de temps
+            if(timeRemaining < 10) {
+                badge.classList.add('animate-ping');
+            }
+
+            if (timeRemaining <= 0) {
+                clearInterval(countdownInterval);
+                declencherDerrapageTotal();
+            }
+        }, 1000);
+
+        function declencherDerrapageTotal() {
+            console.log("🔥 INITIATING TOTAL CHAOS 🔥");
+
+            // 1. Injection de CSS psychédélique et chaotique
+            const chaosStyles = document.createElement('style');
+            chaosStyles.innerHTML = `
+                @keyframes tremblement {
+                    0% { transform: translate(2px, 1px) rotate(0deg); }
+                    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+                    20% { transform: translate(-3px, 0px) rotate(1deg); }
+                    30% { transform: translate(0px, 2px) rotate(0deg); }
+                    40% { transform: translate(1px, -1px) rotate(1deg); }
+                    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+                    60% { transform: translate(-3px, 1px) rotate(0deg); }
+                    70% { transform: translate(2px, 1px) rotate(-1deg); }
+                    80% { transform: translate(-1px, -1px) rotate(1deg); }
+                    90% { transform: translate(2px, 2px) rotate(0deg); }
+                    100% { transform: translate(1px, -2px) rotate(-1deg); }
+                }
+                @keyframes arc-en-ciel {
+                    0% { filter: hue-rotate(0deg) saturate(2); }
+                    50% { filter: hue-rotate(180deg) saturate(5); }
+                    100% { filter: hue-rotate(360deg) saturate(2); }
+                }
+                @keyframes toupie {
+                    100% { transform: rotate(360deg) scale(0.5); }
+                }
+                @keyframes defilement {
+                    0% { transform: translateX(100vw); }
+                    100% { transform: translateX(-100vw); }
+                }
+
+                .chaos-tremble { animation: tremblement 0.3s infinite !important; }
+                .chaos-couleurs { animation: arc-en-ciel 2s infinite linear !important; }
+                .chaos-toupie { animation: toupie 3s infinite linear !important; }
+                
+                body.chaos-mode {
+                    background-color: #ff00ff !important;
+                    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+                    cursor: crosshair !important;
+                    overflow: hidden !important;
+                }
+                
+                .texte-remplace {
+                    color: yellow !important;
+                    text-shadow: 2px 2px red !important;
+                    font-weight: 900 !important;
+                }
+
+                .marquee-chaos {
+                    position: fixed;
+                    top: 50%;
+                    left: 0;
+                    width: 200vw;
+                    font-size: 80px;
+                    font-weight: bold;
+                    color: lime;
+                    text-shadow: 5px 5px black;
+                    z-index: 999999;
+                    pointer-events: none;
+                    white-space: nowrap;
+                    animation: defilement 5s linear infinite;
+                }
+            `;
+            document.head.appendChild(chaosStyles);
+
+            // 2. Activation du mode Chaos global
+            document.body.classList.add('chaos-mode', 'chaos-couleurs');
+            
+            // 3. Remplacement des images par des choses absurdes (Placeholders agressifs)
+            document.getElementById('img1').src = 'https://placehold.co/800x600/FF0000/FFFFFF?text=LES+SURMULOTS+DOMINENT';
+            document.getElementById('img2').src = 'https://placehold.co/800x600/00FF00/000000?text=GR%C3%88VE+G%C3%89N%C3%89RALE';
+            
+            const allImages = document.querySelectorAll('img');
+            allImages.forEach(img => img.classList.add('chaos-tremble'));
+
+            // 4. Piratage des textes
+            const textes = document.querySelectorAll('h2, h3, span:not(#notif-badge), div.p-4');
+            textes.forEach(txt => {
+                if(txt.children.length === 0 && txt.textContent.trim().length > 0) {
+                    txt.classList.add('texte-remplace');
+                    if(Math.random() > 0.5) {
+                        txt.textContent = "CETTE PAGE APPARTIENT AUX RATS 🐀";
+                    } else {
+                        txt.textContent = "ERROR 404 : BAGUETTE INTROUVABLE 🥖";
+                    }
+                }
+            });
+
+            // 5. Infection progressive du DOM (les éléments se mettent à trembler et tourner)
+            const tousLesElements = document.querySelectorAll('div, button, nav');
+            setInterval(() => {
+                const elementAleatoire = tousLesElements[Math.floor(Math.random() * tousLesElements.length)];
+                
+                // Si l'élément n'est pas le conteneur principal (pour éviter de casser le flux direct)
+                if(elementAleatoire.id !== 'main-interface' && elementAleatoire.id !== 'app-body') {
+                    const effet = Math.random() > 0.7 ? 'chaos-toupie' : 'chaos-tremble';
+                    elementAleatoire.classList.add(effet);
+                    elementAleatoire.style.position = 'relative';
+                    elementAleatoire.style.left = (Math.random() * 20 - 10) + 'px';
+                    elementAleatoire.style.top = (Math.random() * 20 - 10) + 'px';
+                }
+            }, 100);
+
+            // 6. Pluie de baguettes et de rats volants
+            setInterval(() => {
+                const emoji = document.createElement('div');
+                emoji.textContent = Math.random() > 0.5 ? "🥖" : "🐀";
+                emoji.style.position = 'fixed';
+                emoji.style.fontSize = (Math.random() * 60 + 20) + 'px';
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.top = '-100px';
+                emoji.style.zIndex = '999998';
+                emoji.style.transition = 'top 2s linear, transform 2s linear';
+                document.body.appendChild(emoji);
+
+                // Déclencher l'animation
+                setTimeout(() => {
+                    emoji.style.top = '120vh';
+                    emoji.style.transform = `rotate(${Math.random() * 1000}deg)`;
+                }, 50);
+
+                // Nettoyer le DOM
+                setTimeout(() => emoji.remove(), 2500);
+            }, 300);
+
+            // 7. Le message d'alerte géant qui traverse l'écran
+            setTimeout(() => {
+                const marquee = document.createElement('div');
+                marquee.className = 'marquee-chaos';
+                marquee.textContent = "⚠️ SYSTÈME COMPROMIS - LA RÉVOLUTION DES SURMULOTS EST EN MARCHE ⚠️";
+                document.body.appendChild(marquee);
+            }, 2000);
+        }
     </script>
 </body>
 </html>
